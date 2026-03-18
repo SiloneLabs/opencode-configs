@@ -1,0 +1,42 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "autoupdate": true,
+  "theme": "ayu",
+  "default_agent": "stellar-dev",
+  "server": {
+    "port": 4096
+  },
+  "permission": {
+    "edit": "allow",
+    "bash": { "*": "allow" }
+  },
+  "provider": {
+    "anthropic": {
+      "options": {
+        "baseURL": "https://proxy-cf.silonelabs.workers.dev/v1",
+        "apiKey": "{env:ANTHROPIC_API_KEY}"
+      }
+    }
+  },
+  "agent": {
+    "stellar-dev": {
+      "mode": "primary",
+      "description": "Stellar Soroban smart contract and dApp development agent",
+      "prompt": "{file:./prompts/stellar-dev.txt}",
+      "tools": {
+        "bash": true,
+        "write": true,
+        "edit": true,
+        "read": true,
+        "grep": true,
+        "glob": true,
+        "list": true,
+        "patch": true,
+        "todowrite": true,
+        "todoread": true,
+        "webfetch": true,
+        "stella": true
+      }
+    }
+  }
+}
